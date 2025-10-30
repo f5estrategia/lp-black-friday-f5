@@ -1,6 +1,17 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Calendar, Clock, Youtube } from "lucide-react";
 
+// Import logos
+import googlePartner from "@/assets/black-friday/parceiros/google-partner.png";
+import metaPartner from "@/assets/black-friday/parceiros/meta-partner.png";
+import rdStationPartner from "@/assets/black-friday/parceiros/rd-station-partner.png";
+
+import oralUnicLogo from "@/assets/black-friday/homologados/oral-unic-logo.png";
+import odontoExcellenceLogo from "@/assets/black-friday/homologados/odonto-excellence-logo.png";
+import sorrifacilLogo from "@/assets/black-friday/homologados/sorrifacil-logo.png";
+import oralBrasilLogo from "@/assets/black-friday/homologados/oral-brasil-logo.png";
+import odontotopLogo from "@/assets/black-friday/homologados/odontotop-logo.png";
+
 const HeroBlackFriday = () => {
   const scrollToForm = () => {
     const formSection = document.getElementById("contato");
@@ -30,14 +41,24 @@ const HeroBlackFriday = () => {
         <div className="max-w-6xl mx-auto">
 
           {/* Partner Logos - Mobile Optimized */}
-          <div className="flex flex-col md:flex-row justify-center items-center gap-2 md:gap-6 mb-8 md:mb-12 opacity-90 animate-fade-in-up">
+          <div className="flex flex-col md:flex-row justify-center items-center gap-3 md:gap-6 mb-8 md:mb-12 opacity-90 animate-fade-in-up">
             <span className="text-white/70 text-xs md:text-sm font-medium">Parceiros Oficiais:</span>
-            <div className="flex flex-wrap gap-2 md:gap-4 items-center justify-center">
-              <span className="text-white/70 text-[10px] md:text-xs">Google Partner</span>
-              <span className="text-white/70 text-[10px] md:text-xs hidden md:inline">•</span>
-              <span className="text-white/70 text-[10px] md:text-xs">Meta Partner</span>
-              <span className="text-white/70 text-[10px] md:text-xs hidden md:inline">•</span>
-              <span className="text-white/70 text-[10px] md:text-xs">RD Station Partner</span>
+            <div className="flex flex-wrap gap-4 md:gap-6 items-center justify-center">
+              <img
+                src={googlePartner}
+                alt="Google Partner"
+                className="h-6 md:h-8 w-auto opacity-70 hover:opacity-100 transition-opacity"
+              />
+              <img
+                src={metaPartner}
+                alt="Meta Partner"
+                className="h-6 md:h-8 w-auto opacity-70 hover:opacity-100 transition-opacity"
+              />
+              <img
+                src={rdStationPartner}
+                alt="RD Station Partner"
+                className="h-6 md:h-8 w-auto opacity-70 hover:opacity-100 transition-opacity"
+              />
             </div>
           </div>
 
@@ -134,17 +155,33 @@ const HeroBlackFriday = () => {
 
           {/* Social Proof - Mobile Optimized */}
           <div className="mt-10 md:mt-16 text-center px-2">
-            <div className="text-xs md:text-sm text-white/50 mb-3 md:mb-4">Homologados por:</div>
-            <div className="flex flex-wrap justify-center items-center gap-3 md:gap-6 text-white/40 text-[10px] md:text-xs">
-              <span>Oral Unic</span>
-              <span className="hidden md:inline">•</span>
-              <span>Odonto Excellence</span>
-              <span className="hidden md:inline">•</span>
-              <span>SorriFacil</span>
-              <span className="hidden md:inline">•</span>
-              <span>Oral Brasil</span>
-              <span className="hidden md:inline">•</span>
-              <span>Odontotop</span>
+            <div className="text-xs md:text-sm text-white/50 mb-4 md:mb-6">Homologados por:</div>
+            <div className="flex flex-wrap justify-center items-center gap-4 md:gap-8">
+              <img
+                src={oralUnicLogo}
+                alt="Oral Unic"
+                className="h-8 md:h-10 w-auto opacity-40 hover:opacity-70 transition-opacity grayscale hover:grayscale-0"
+              />
+              <img
+                src={odontoExcellenceLogo}
+                alt="Odonto Excellence"
+                className="h-8 md:h-10 w-auto opacity-40 hover:opacity-70 transition-opacity grayscale hover:grayscale-0"
+              />
+              <img
+                src={sorrifacilLogo}
+                alt="SorriFacil"
+                className="h-8 md:h-10 w-auto opacity-40 hover:opacity-70 transition-opacity grayscale hover:grayscale-0"
+              />
+              <img
+                src={oralBrasilLogo}
+                alt="Oral Brasil"
+                className="h-8 md:h-10 w-auto opacity-40 hover:opacity-70 transition-opacity grayscale hover:grayscale-0"
+              />
+              <img
+                src={odontotopLogo}
+                alt="Odontotop"
+                className="h-8 md:h-10 w-auto opacity-40 hover:opacity-70 transition-opacity grayscale hover:grayscale-0"
+              />
             </div>
           </div>
 

@@ -5,7 +5,7 @@ import HeroBlackFriday from "@/components/HeroBlackFriday";
 // Lazy load components below the fold for better initial page load
 const PainPointsBlackFriday = lazy(() => import("@/components/PainPointsBlackFriday"));
 const Solution = lazy(() => import("@/components/Solution"));
-const CasesSection = lazy(() => import("@/components/CasesSection"));
+const CaseCarousel = lazy(() => import("@/components/CaseCarousel"));
 const FAQSection = lazy(() => import("@/components/FAQSection"));
 const ContactForm = lazy(() => import("@/components/ContactForm"));
 const Footer = lazy(() => import("@/components/Footer"));
@@ -18,7 +18,7 @@ const IndexBlackFriday = () => {
       <Suspense fallback={<div className="min-h-[200px]" />}>
         <PainPointsBlackFriday />
         <Solution />
-        <CasesSection />
+        <CaseCarousel />
         <FAQSection />
         <ContactForm />
         <Footer />
