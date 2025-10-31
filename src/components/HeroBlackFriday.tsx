@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Calendar, Clock, Youtube } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 // Import logos
 import googlePartner from "@/assets/black-friday/parceiros/google-partner.png";
@@ -11,6 +11,10 @@ import odontoExcellenceLogo from "@/assets/black-friday/homologados/odonto-excel
 import sorrifacilLogo from "@/assets/black-friday/homologados/sorrifacil-logo.png";
 import oralBrasilLogo from "@/assets/black-friday/homologados/oral-brasil-logo.png";
 import odontotopLogo from "@/assets/black-friday/homologados/odontotop-logo.png";
+
+// Import banners
+import heroBannerDesktop from "@/assets/black-friday/hero-banner-desktop.jpg";
+import heroBannerMobile from "@/assets/black-friday/hero-banner-mobile.jpg";
 
 const HeroBlackFriday = () => {
   const scrollToForm = () => {
@@ -77,30 +81,26 @@ const HeroBlackFriday = () => {
             </p>
           </div>
 
-          {/* Event Info Cards - Mobile Optimized */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 max-w-4xl mx-auto mb-8 md:mb-12 px-2">
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg md:rounded-xl p-3 md:p-4 text-center hover:bg-white/10 transition-all">
-              <Calendar className="w-5 h-5 md:w-6 md:h-6 text-[hsl(var(--f5-orange))] mx-auto mb-1 md:mb-2" />
-              <div className="text-[10px] md:text-xs text-white/60 mb-1">Data</div>
-              <div className="text-xs md:text-sm font-semibold text-white leading-tight">17 de Nov</div>
+          {/* Event Banner - Responsive */}
+          <div className="max-w-5xl mx-auto mb-8 md:mb-12 px-2 animate-fade-in-up">
+            {/* Desktop Banner */}
+            <div className="hidden md:block">
+              <img
+                src={heroBannerDesktop}
+                alt="Black Friday Odonto 2025 - 17 de Novembro às 19h - Live Gratuita no YouTube"
+                className="w-full h-auto rounded-2xl shadow-2xl border border-white/10 hover:shadow-[0_20px_60px_hsl(var(--f5-orange)/0.3)] transition-all duration-300"
+                loading="eager"
+              />
             </div>
 
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg md:rounded-xl p-3 md:p-4 text-center hover:bg-white/10 transition-all">
-              <Clock className="w-5 h-5 md:w-6 md:h-6 text-[hsl(var(--f5-orange))] mx-auto mb-1 md:mb-2" />
-              <div className="text-[10px] md:text-xs text-white/60 mb-1">Horário</div>
-              <div className="text-xs md:text-sm font-semibold text-white">19h</div>
-            </div>
-
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg md:rounded-xl p-3 md:p-4 text-center hover:bg-white/10 transition-all">
-              <Youtube className="w-5 h-5 md:w-6 md:h-6 text-[hsl(var(--f5-orange))] mx-auto mb-1 md:mb-2" />
-              <div className="text-[10px] md:text-xs text-white/60 mb-1">Plataforma</div>
-              <div className="text-xs md:text-sm font-semibold text-white">YouTube</div>
-            </div>
-
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg md:rounded-xl p-3 md:p-4 text-center hover:bg-white/10 transition-all">
-              <div className="text-xl md:text-2xl mb-1 md:mb-2">🎁</div>
-              <div className="text-[10px] md:text-xs text-white/60 mb-1">Investimento</div>
-              <div className="text-xs md:text-sm font-semibold text-[hsl(var(--f5-orange))]">GRATUITO</div>
+            {/* Mobile Banner */}
+            <div className="md:hidden">
+              <img
+                src={heroBannerMobile}
+                alt="Black Friday Odonto 2025 - 17 de Novembro às 19h - Live Gratuita no YouTube"
+                className="w-full h-auto rounded-xl shadow-2xl border border-white/10"
+                loading="eager"
+              />
             </div>
           </div>
 
