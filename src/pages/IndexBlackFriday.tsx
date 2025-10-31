@@ -1,6 +1,7 @@
 import { Suspense, lazy } from "react";
 import Header from "@/components/Header";
 import HeroBlackFriday from "@/components/HeroBlackFriday";
+import HomologatedClinicsBanner from "@/components/HomologatedClinicsBanner";
 
 // Lazy load components below the fold for better initial page load
 const PainPointsBlackFriday = lazy(() => import("@/components/PainPointsBlackFriday"));
@@ -15,10 +16,11 @@ const IndexBlackFriday = () => {
     <div className="min-h-screen bg-[#0A0A0A] text-white relative">
       <Header />
       <HeroBlackFriday />
+      <HomologatedClinicsBanner />
       <Suspense fallback={<div className="min-h-[200px]" />}>
+        <CaseCarousel />
         <PainPointsBlackFriday />
         <Solution />
-        <CaseCarousel />
         <FAQSection />
         <ContactForm />
         <Footer />

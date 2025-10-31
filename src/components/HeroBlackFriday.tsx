@@ -6,11 +6,6 @@ import googlePartner from "@/assets/black-friday/parceiros/google-partner.png";
 import metaPartner from "@/assets/black-friday/parceiros/meta-partner.png";
 import rdStationPartner from "@/assets/black-friday/parceiros/rd-station-partner.png";
 
-import oralUnicLogo from "@/assets/black-friday/homologados/oral-unic-logo.png";
-import odontoExcellenceLogo from "@/assets/black-friday/homologados/odonto-excellence-logo.png";
-import sorrifacilLogo from "@/assets/black-friday/homologados/sorrifacil-logo.png";
-import oralBrasilLogo from "@/assets/black-friday/homologados/oral-brasil-logo.png";
-import odontotopLogo from "@/assets/black-friday/homologados/odontotop-logo.png";
 
 // Import banners
 import heroBannerDesktop from "@/assets/black-friday/hero-banner-desktop.jpg";
@@ -104,31 +99,43 @@ const HeroBlackFriday = () => {
             </div>
           </div>
 
-          {/* Floating Metrics - Mobile Optimized */}
+          {/* Floating Metrics - Glassmorphism Cards */}
           <div className="relative max-w-3xl mx-auto mb-8 md:mb-12 px-2">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
               {/* Metric 1 */}
-              <div className="backdrop-blur-md bg-white/12 border border-white/18 rounded-xl md:rounded-2xl p-4 md:p-6 shadow-2xl hover:scale-105 transition-all duration-300 animate-float text-center">
-                <div className="text-2xl md:text-3xl font-extrabold bg-gradient-to-br from-white to-gray-200 bg-clip-text text-transparent mb-1 md:mb-2">
-                  +3.000
+              <div className="group relative backdrop-blur-xl bg-gradient-to-br from-white/10 via-white/5 to-white/10 border border-white/20 rounded-2xl p-5 md:p-7 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] hover:shadow-[0_20px_60px_rgba(255,255,255,0.15)] hover:scale-105 hover:-translate-y-2 transition-all duration-500 animate-float text-center overflow-hidden">
+                {/* Shimmer effect */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -skew-x-12 group-hover:translate-x-full transition-transform duration-1000" />
+                <div className="relative z-10">
+                  <div className="text-3xl md:text-4xl font-extrabold bg-gradient-to-br from-white via-gray-100 to-gray-300 bg-clip-text text-transparent mb-2">
+                    +3.000
+                  </div>
+                  <div className="text-xs md:text-sm text-white/70 font-medium uppercase tracking-wider">Clínicas Atendidas</div>
                 </div>
-                <div className="text-xs md:text-sm text-[hsl(var(--text-secondary))]">Clínicas Atendidas</div>
               </div>
 
-              {/* Metric 2 - Featured */}
-              <div className="backdrop-blur-md bg-white/18 border border-[hsl(var(--f5-orange))]/40 rounded-xl md:rounded-2xl p-4 md:p-6 shadow-[0_0_40px_hsl(var(--f5-orange)/0.3)] hover:scale-105 transition-all duration-300 animate-float text-center" style={{ animationDelay: "1.5s" }}>
-                <div className="text-2xl md:text-3xl font-extrabold bg-gradient-to-br from-[hsl(var(--f5-orange))] to-orange-300 bg-clip-text text-transparent mb-1 md:mb-2">
-                  900%
+              {/* Metric 2 - Featured (Orange Glow) */}
+              <div className="group relative backdrop-blur-xl bg-gradient-to-br from-[hsl(var(--f5-orange))]/20 via-white/10 to-[hsl(var(--f5-orange))]/20 border border-[hsl(var(--f5-orange))]/50 rounded-2xl p-5 md:p-7 shadow-[0_8px_32px_0_rgba(254,91,4,0.4)] hover:shadow-[0_20px_60px_rgba(254,91,4,0.6)] hover:scale-105 hover:-translate-y-2 transition-all duration-500 animate-float text-center overflow-hidden" style={{ animationDelay: "1.5s" }}>
+                {/* Shimmer effect */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[hsl(var(--f5-orange))]/20 to-transparent -skew-x-12 group-hover:translate-x-full transition-transform duration-1000" />
+                <div className="relative z-10">
+                  <div className="text-3xl md:text-4xl font-extrabold bg-gradient-to-br from-[hsl(var(--f5-orange))] via-orange-400 to-orange-300 bg-clip-text text-transparent mb-2">
+                    900%
+                  </div>
+                  <div className="text-xs md:text-sm text-white font-semibold uppercase tracking-wider">ROI Comprovado</div>
                 </div>
-                <div className="text-xs md:text-sm text-white font-medium">ROI Comprovado</div>
               </div>
 
               {/* Metric 3 */}
-              <div className="backdrop-blur-md bg-white/12 border border-white/18 rounded-xl md:rounded-2xl p-4 md:p-6 shadow-2xl hover:scale-105 transition-all duration-300 animate-float text-center" style={{ animationDelay: "3s" }}>
-                <div className="text-2xl md:text-3xl font-extrabold bg-gradient-to-br from-white to-gray-200 bg-clip-text text-transparent mb-1 md:mb-2">
-                  70%
+              <div className="group relative backdrop-blur-xl bg-gradient-to-br from-white/10 via-white/5 to-white/10 border border-white/20 rounded-2xl p-5 md:p-7 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] hover:shadow-[0_20px_60px_rgba(255,255,255,0.15)] hover:scale-105 hover:-translate-y-2 transition-all duration-500 animate-float text-center overflow-hidden" style={{ animationDelay: "3s" }}>
+                {/* Shimmer effect */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -skew-x-12 group-hover:translate-x-full transition-transform duration-1000" />
+                <div className="relative z-10">
+                  <div className="text-3xl md:text-4xl font-extrabold bg-gradient-to-br from-white via-gray-100 to-gray-300 bg-clip-text text-transparent mb-2">
+                    70%
+                  </div>
+                  <div className="text-xs md:text-sm text-white/70 font-medium uppercase tracking-wider">Foco em Saúde</div>
                 </div>
-                <div className="text-xs md:text-sm text-[hsl(var(--text-secondary))]">Foco em Saúde</div>
               </div>
             </div>
           </div>
@@ -153,37 +160,6 @@ const HeroBlackFriday = () => {
             </div>
           </div>
 
-          {/* Social Proof - Mobile Optimized */}
-          <div className="mt-10 md:mt-16 text-center px-2">
-            <div className="text-xs md:text-sm text-white/50 mb-4 md:mb-6">Homologados por:</div>
-            <div className="flex flex-wrap justify-center items-center gap-4 md:gap-8">
-              <img
-                src={oralUnicLogo}
-                alt="Oral Unic"
-                className="h-8 md:h-10 w-auto opacity-40 hover:opacity-70 transition-opacity grayscale hover:grayscale-0"
-              />
-              <img
-                src={odontoExcellenceLogo}
-                alt="Odonto Excellence"
-                className="h-8 md:h-10 w-auto opacity-40 hover:opacity-70 transition-opacity grayscale hover:grayscale-0"
-              />
-              <img
-                src={sorrifacilLogo}
-                alt="SorriFacil"
-                className="h-8 md:h-10 w-auto opacity-40 hover:opacity-70 transition-opacity grayscale hover:grayscale-0"
-              />
-              <img
-                src={oralBrasilLogo}
-                alt="Oral Brasil"
-                className="h-8 md:h-10 w-auto opacity-40 hover:opacity-70 transition-opacity grayscale hover:grayscale-0"
-              />
-              <img
-                src={odontotopLogo}
-                alt="Odontotop"
-                className="h-8 md:h-10 w-auto opacity-40 hover:opacity-70 transition-opacity grayscale hover:grayscale-0"
-              />
-            </div>
-          </div>
 
         </div>
       </div>
