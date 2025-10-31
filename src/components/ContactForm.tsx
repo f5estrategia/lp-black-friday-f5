@@ -4,7 +4,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/lib/supabase";
 import { toast } from "sonner";
@@ -18,8 +17,6 @@ const formSchema = z.object({
     .min(10, "WhatsApp inválido")
     .regex(/^[\d\s\-\(\)]+$/, "WhatsApp deve conter apenas números")
     .transform(val => val.replace(/\D/g, "")),
-  clinica: z.string().optional(),
-  mensagem: z.string().optional(),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -83,8 +80,6 @@ const ContactForm = () => {
         nome: data.nome,
         email: data.email,
         whatsapp: data.whatsapp,
-        clinica: data.clinica || null,
-        mensagem: data.mensagem || null,
         ip_address: ipAddress,
         ...getUTMParams(),
         ...getDeviceInfo(),
@@ -95,7 +90,7 @@ const ContactForm = () => {
 
       // Insert into Supabase
       const { error } = await supabase
-        .from('leads_blackfriday_2025')
+        .from('leads_topo')
         .insert([leadData]);
 
       if (error) throw error;
@@ -202,35 +197,6 @@ const ContactForm = () => {
                 {errors.whatsapp && (
                   <p className="text-red-400 text-xs md:text-sm mt-1">{errors.whatsapp.message}</p>
                 )}
-              </div>
-
-              {/* Clínica (opcional) */}
-              <div>
-                <Label htmlFor="clinica" className="text-white font-medium mb-2 block text-sm md:text-base">
-                  Nome da Clínica <span className="text-white/40 text-xs md:text-sm">(opcional)</span>
-                </Label>
-                <Input
-                  id="clinica"
-                  {...register("clinica")}
-                  placeholder="Nome da sua clínica"
-                  className="bg-white/10 border-white/20 text-white placeholder:text-white/40 focus:border-[hsl(var(--f5-orange))] focus:ring-[hsl(var(--f5-orange))] text-base h-12"
-                  disabled={isSubmitting || isSuccess}
-                />
-              </div>
-
-              {/* Mensagem (opcional) */}
-              <div>
-                <Label htmlFor="mensagem" className="text-white font-medium mb-2 block text-sm md:text-base">
-                  Mensagem <span className="text-white/40 text-xs md:text-sm">(opcional)</span>
-                </Label>
-                <Textarea
-                  id="mensagem"
-                  {...register("mensagem")}
-                  placeholder="Conte-nos um pouco sobre sua clínica ou suas dúvidas..."
-                  rows={4}
-                  className="bg-white/10 border-white/20 text-white placeholder:text-white/40 focus:border-[hsl(var(--f5-orange))] focus:ring-[hsl(var(--f5-orange))] resize-none text-base"
-                  disabled={isSubmitting || isSuccess}
-                />
               </div>
 
               {/* Submit Button - Mobile Optimized */}

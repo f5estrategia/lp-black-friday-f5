@@ -34,10 +34,10 @@ const CaseCarousel = () => {
       image: oralUnicVilasMariana,
       nome: "Oral Unic Vila Mariana",
       localizacao: "São Paulo - SP",
-      metrica: "Top 3",
-      label: "Ranking Nacional",
-      descricao: "Entre todas agências Oral Unic em 2023",
-      destaque: "19,81x ROI - Virada de jogo completa"
+      metrica: "19,81x",
+      label: "ROAS",
+      descricao: "Cada R$1 investido retornou R$19,81",
+      destaque: "19,81x ROAS - Virada de jogo completa"
     },
     {
       id: 3,
