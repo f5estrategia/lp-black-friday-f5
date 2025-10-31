@@ -13,7 +13,7 @@ import rdPartnerBadge from "@/assets/rd-partner-badge.png";
 // Configure Supabase
 const supabase = createClient(
   'https://imotgvapfkebngteuccf.supabase.co',
-  'sb_publishable_mi9bRUedT95_q2oGRMaZ8w_Xqvm4_zV'
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imltb3RndmFwZmtlYm5ndGV1Y2NmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjExNTQ1NDIsImV4cCI6MjA3NjczMDU0Mn0.qO32aniAEbONn2wXs3H0VFual7IBZRiW2IiAks5zhIk'
 );
 
 const formSchema = z.object({
