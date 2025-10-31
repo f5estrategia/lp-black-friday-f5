@@ -21,33 +21,6 @@ const formSchema = z.object({
 
 type FormData = z.infer<typeof formSchema>;
 
-// Helper functions
-const getUTMParams = () => {
-  const params = new URLSearchParams(window.location.search);
-  return {
-    utm_source: params.get('utm_source') || null,
-    utm_medium: params.get('utm_medium') || null,
-    utm_campaign: params.get('utm_campaign') || null,
-    utm_term: params.get('utm_term') || null,
-    utm_content: params.get('utm_content') || null,
-  };
-};
-
-const getDeviceInfo = () => {
-  const userAgent = navigator.userAgent;
-  let deviceType = 'desktop';
-
-  if (/mobile/i.test(userAgent)) deviceType = 'mobile';
-  else if (/tablet/i.test(userAgent)) deviceType = 'tablet';
-
-  return {
-    device_type: deviceType,
-    user_agent: userAgent,
-    screen_resolution: `${window.screen.width}x${window.screen.height}`,
-    language: navigator.language,
-  };
-};
-
 const ContactForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -65,35 +38,32 @@ const ContactForm = () => {
     setIsSubmitting(true);
 
     try {
-      // Get IP address (using a public API)
-      let ipAddress = null;
-      try {
-        const ipResponse = await fetch('https://api.ipify.org?format=json');
-        const ipData = await ipResponse.json();
-        ipAddress = ipData.ip;
-      } catch (error) {
-        console.error('Error fetching IP:', error);
-      }
-
-      // Prepare data for Supabase
+      // Prepare data for Supabase - apenas campos essenciais
       const leadData = {
         nome: data.nome,
         email: data.email,
         whatsapp: data.whatsapp,
-        ip_address: ipAddress,
-        ...getUTMParams(),
-        ...getDeviceInfo(),
-        page_url: window.location.href,
-        referrer: document.referrer || null,
-        created_at: new Date().toISOString(),
       };
 
-      // Insert into Supabase
-      const { error } = await supabase
-        .from('leads_topo')
-        .insert([leadData]);
+      console.log('Enviando para Supabase:', leadData);
 
-      if (error) throw error;
+      // Insert into Supabase
+      const { data: insertedData, error } = await supabase
+        .from('leads_topo')
+        .insert([leadData])
+        .select();
+
+      if (error) {
+        console.error('Erro Supabase completo:', {
+          message: error.message,
+          details: error.details,
+          hint: error.hint,
+          code: error.code,
+        });
+        throw new Error(error.message);
+      }
+
+      console.log('Lead salvo com sucesso:', insertedData);
 
       // Success
       setIsSuccess(true);
