@@ -104,29 +104,29 @@ const CaseCarousel = () => {
                   key={case_item.id}
                   className="flex-[0_0_100%] md:flex-[0_0_calc(50%-12px)] lg:flex-[0_0_calc(33.333%-16px)] min-w-0"
                 >
-                  <div className="group relative h-full">
+                  <div className="group relative h-full bg-gradient-to-br from-white/5 to-white/10 backdrop-blur-md border border-white/20 rounded-xl md:rounded-2xl overflow-visible hover:shadow-[0_20px_60px_rgba(254,91,4,0.3)] hover:border-[hsl(var(--f5-orange))]/40 transition-all duration-500 pb-6">
                     {/* Image Container */}
-                    <div className="relative h-64 md:h-72 lg:h-80 overflow-hidden rounded-xl md:rounded-2xl">
+                    <div className="relative h-64 md:h-72 lg:h-80 overflow-hidden rounded-t-xl md:rounded-t-2xl">
                       <img
                         src={case_item.image}
                         alt={case_item.nome}
                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/80 via-[#0A0A0A]/20 to-transparent" />
-                    </div>
 
-                    {/* Floating Metric Badge - Outside Photo */}
-                    <div className="absolute -bottom-6 right-4 md:right-6 backdrop-blur-xl bg-gradient-to-br from-[hsl(var(--f5-orange))] to-[hsl(var(--f5-orange-dark))] text-white px-5 md:px-6 py-3 md:py-4 rounded-xl md:rounded-2xl shadow-[0_20px_60px_rgba(254,91,4,0.5)] border border-white/20 hover:scale-110 transition-all duration-300 z-10">
-                      <div className="text-3xl md:text-4xl font-extrabold leading-none mb-1">
-                        {case_item.metrica}
-                      </div>
-                      <div className="text-[10px] md:text-xs font-semibold uppercase tracking-wider opacity-90">
-                        {case_item.label}
+                      {/* Floating Metric Badge - Top Right Corner Inside Photo */}
+                      <div className="absolute top-4 right-4 backdrop-blur-xl bg-gradient-to-br from-[hsl(var(--f5-orange))] to-[hsl(var(--f5-orange-dark))] text-white px-4 md:px-5 py-2.5 md:py-3 rounded-xl shadow-[0_8px_32px_rgba(254,91,4,0.6)] border border-white/30 group-hover:scale-110 group-hover:shadow-[0_12px_48px_rgba(254,91,4,0.8)] transition-all duration-300">
+                        <div className="text-2xl md:text-3xl font-extrabold leading-none mb-0.5">
+                          {case_item.metrica}
+                        </div>
+                        <div className="text-[9px] md:text-[10px] font-bold uppercase tracking-wider opacity-95">
+                          {case_item.label}
+                        </div>
                       </div>
                     </div>
 
                     {/* Content - Below Image */}
-                    <div className="mt-10 md:mt-12 px-2">
+                    <div className="p-5 md:p-6">
                       {/* Nome da clínica */}
                       <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
                         {case_item.nome}
