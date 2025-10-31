@@ -140,7 +140,7 @@ const HeroLuxury = () => {
               size="lg"
               className="bg-gradient-to-r from-[hsl(var(--f5-orange))] to-[hsl(var(--f5-orange-dark))] hover:shadow-[0_8px_30px_hsl(var(--f5-orange)/0.5)] transition-all duration-300 hover:-translate-y-1 text-sm md:text-lg font-bold uppercase tracking-wide md:tracking-wider px-4 md:px-8 py-4 md:py-7 w-full md:w-auto"
             >
-              <span className="block md:inline">FALAR COM UM CONSULTOR</span>
+              <span className="block md:inline">GARANTIR MINHA VAGA</span>
               <ArrowRight className="ml-2 h-4 w-4 md:h-5 md:w-5 inline-block" />
             </Button>
           </div>

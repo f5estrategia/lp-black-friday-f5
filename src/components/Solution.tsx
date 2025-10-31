@@ -165,11 +165,29 @@ const Solution = () => {
                 </div>
 
                 {/* Price */}
-                <div className="flex items-center justify-center gap-4">
+                <div className="flex items-center justify-center gap-4 mb-8">
                   <div className="text-2xl text-[#595959] line-through">R$ 497,00</div>
                   <div className="text-5xl font-extrabold text-[#D4AF37]">R$ 0,00</div>
                 </div>
-                <div className="mt-2 text-sm text-white/60">Somente para participantes da live ao vivo</div>
+                <div className="mb-6 text-sm text-white/60">Somente para participantes da live ao vivo</div>
+
+                {/* CTA Button */}
+                <button
+                  onClick={() => {
+                    const formSection = document.getElementById("contato");
+                    if (formSection) {
+                      const headerHeight = 100;
+                      const targetPosition = formSection.offsetTop - headerHeight - 20;
+                      window.scrollTo({ top: targetPosition, behavior: "smooth" });
+                    }
+                  }}
+                  className="inline-flex items-center justify-center bg-gradient-to-r from-[#D4AF37] to-[#FFD700] text-[#0A0A0A] px-8 py-4 rounded-xl font-bold text-lg uppercase tracking-wider shadow-[0_10px_40px_rgba(212,175,55,0.4)] hover:shadow-[0_15px_50px_rgba(212,175,55,0.6)] hover:-translate-y-1 transition-all duration-300"
+                >
+                  Garantir Minha Vaga + Bônus Gratuitos
+                  <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </button>
               </div>
             </div>
           </div>

@@ -139,6 +139,24 @@ const DifferentialsSection = () => {
             <p className="text-lg text-[hsl(var(--text-secondary))] leading-relaxed mb-8">
               "Construímos o maior ecossistema de soluções para clínicas do Brasil. Nossa missão é simples: fazer sua clínica vender mais, com previsibilidade e escalabilidade."
             </p>
+
+            {/* CTA Button */}
+            <button
+              onClick={() => {
+                const formSection = document.getElementById("contato");
+                if (formSection) {
+                  const headerHeight = 100;
+                  const targetPosition = formSection.offsetTop - headerHeight - 20;
+                  window.scrollTo({ top: targetPosition, behavior: "smooth" });
+                }
+              }}
+              className="inline-flex items-center justify-center bg-gradient-to-r from-[hsl(var(--f5-orange))] to-[hsl(var(--f5-orange-dark))] text-white px-6 md:px-8 py-3 md:py-4 rounded-xl font-bold text-sm md:text-base uppercase tracking-wider shadow-[0_8px_30px_hsl(var(--f5-orange)/0.4)] hover:shadow-[0_12px_40px_hsl(var(--f5-orange)/0.6)] hover:-translate-y-1 transition-all duration-300"
+            >
+              Quero Participar
+              <svg className="w-4 h-4 md:w-5 md:h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
           </div>
         </div>
       </div>

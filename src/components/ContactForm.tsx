@@ -13,9 +13,9 @@ import { Loader2, CheckCircle2, Send } from "lucide-react";
 const formSchema = z.object({
   nome: z.string().min(2, "Nome deve ter no mínimo 2 caracteres"),
   email: z.string().email("Email inválido"),
-  whatsapp: z.string()
-    .min(10, "WhatsApp inválido")
-    .regex(/^[\d\s\-\(\)]+$/, "WhatsApp deve conter apenas números")
+  telefone: z.string()
+    .min(10, "Telefone inválido")
+    .regex(/^[\d\s\-\(\)]+$/, "Telefone deve conter apenas números")
     .transform(val => val.replace(/\D/g, "")),
 });
 
@@ -42,10 +42,10 @@ const ContactForm = () => {
       const leadData = {
         nome: data.nome,
         email: data.email,
-        whatsapp: data.whatsapp,
+        telefone: data.telefone,
       };
 
-      console.log('Enviando para Supabase:', leadData);
+      console.log('📤 Enviando para Supabase:', leadData);
 
       // Insert into Supabase
       const { data: insertedData, error } = await supabase
@@ -54,16 +54,18 @@ const ContactForm = () => {
         .select();
 
       if (error) {
-        console.error('Erro Supabase completo:', {
+        console.error('❌ Erro Supabase completo:', {
           message: error.message,
           details: error.details,
           hint: error.hint,
           code: error.code,
+          table: 'leads_topo',
+          dados_enviados: leadData,
         });
-        throw new Error(error.message);
+        throw new Error(`Supabase: ${error.message || 'Erro desconhecido'}`);
       }
 
-      console.log('Lead salvo com sucesso:', insertedData);
+      console.log('✅ Lead salvo com sucesso:', insertedData);
 
       // Success
       setIsSuccess(true);
@@ -154,18 +156,18 @@ const ContactForm = () => {
 
               {/* WhatsApp */}
               <div>
-                <Label htmlFor="whatsapp" className="text-white font-medium mb-2 block text-sm md:text-base">
+                <Label htmlFor="telefone" className="text-white font-medium mb-2 block text-sm md:text-base">
                   WhatsApp <span className="text-[hsl(var(--f5-orange))]">*</span>
                 </Label>
                 <Input
-                  id="whatsapp"
-                  {...register("whatsapp")}
+                  id="telefone"
+                  {...register("telefone")}
                   placeholder="(00) 00000-0000"
                   className="bg-white/10 border-white/20 text-white placeholder:text-white/40 focus:border-[hsl(var(--f5-orange))] focus:ring-[hsl(var(--f5-orange))] text-base h-12"
                   disabled={isSubmitting || isSuccess}
                 />
-                {errors.whatsapp && (
-                  <p className="text-red-400 text-xs md:text-sm mt-1">{errors.whatsapp.message}</p>
+                {errors.telefone && (
+                  <p className="text-red-400 text-xs md:text-sm mt-1">{errors.telefone.message}</p>
                 )}
               </div>
 

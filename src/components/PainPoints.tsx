@@ -59,7 +59,7 @@ const PainPoints = () => {
               className="bg-[hsl(var(--luxury-dark))] border border-white/8 rounded-2xl md:rounded-3xl p-4 md:p-8 hover:-translate-y-2 hover:bg-[hsl(var(--luxury-dark-soft))] hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)] transition-all duration-300 group relative overflow-hidden"
             >
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[hsl(var(--f5-orange))] to-[hsl(var(--f5-orange-dark))] scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
-              
+
               <div className="mb-3 md:mb-6 flex justify-center md:justify-start">
                 <div className="w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-[hsl(var(--f5-orange))]/10 flex items-center justify-center group-hover:bg-gradient-to-r group-hover:from-[hsl(var(--f5-orange))] group-hover:to-[hsl(var(--f5-orange-dark))] group-hover:scale-110 transition-all duration-300">
                   <point.icon className="w-6 h-6 md:w-8 md:h-8 text-[hsl(var(--f5-orange))] group-hover:text-white transition-colors" />
@@ -71,6 +71,31 @@ const PainPoints = () => {
               </p>
             </div>
           ))}
+        </div>
+
+        {/* CTA Section */}
+        <div className="text-center mt-12 md:mt-16 px-4">
+          <div className="max-w-3xl mx-auto bg-gradient-to-br from-[hsl(var(--luxury-dark))] to-[hsl(var(--luxury-black))] border border-[hsl(var(--f5-orange))]/30 rounded-2xl p-6 md:p-8 shadow-[0_10px_40px_hsl(var(--f5-orange)/0.2)]">
+            <h3 className="text-xl md:text-2xl font-bold text-white mb-4">
+              Não deixe sua clínica estagnada. Descubra como resolver isso.
+            </h3>
+            <button
+              onClick={() => {
+                const formSection = document.getElementById("contato");
+                if (formSection) {
+                  const headerHeight = 100;
+                  const targetPosition = formSection.offsetTop - headerHeight - 20;
+                  window.scrollTo({ top: targetPosition, behavior: "smooth" });
+                }
+              }}
+              className="inline-flex items-center justify-center bg-gradient-to-r from-[hsl(var(--f5-orange))] to-[hsl(var(--f5-orange-dark))] text-white px-6 md:px-8 py-3 md:py-4 rounded-xl font-bold text-sm md:text-lg uppercase tracking-wider shadow-[0_8px_30px_hsl(var(--f5-orange)/0.4)] hover:shadow-[0_12px_40px_hsl(var(--f5-orange)/0.6)] hover:-translate-y-1 transition-all duration-300"
+            >
+              Quero Me Inscrever Gratuitamente
+              <svg className="w-4 h-4 md:w-5 md:h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
     </section>
